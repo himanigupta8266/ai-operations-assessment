@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top" />
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #F1F5F9;
+        color: #0F172A;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      .card {
+        max-width: 460px;
+        width: 100%;
+        background: #FFFFFF;
+        border-radius: 14px;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        padding: 28px;
+        text-align: center;
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .ok { background: #DCFCE7; color: #166534; }
+      .err { background: #FEE2E2; color: #991B1B; }
+      h1 { font-size: 20px; margin: 0 0 10px 0; }
+      p { font-size: 14px; color: #475569; line-height: 1.5; margin: 0 0 14px 0; }
+      .meta {
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 12px;
+        color: #334155;
+        margin-bottom: 20px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 18px;
+        background: #0F766E;
+        color: #FFFFFF;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="badge <?= ok ? 'ok' : 'err' ?>"><?= ok ? 'MANAGER REVIEW LOGGED' : 'ACTION NEEDED' ?></div>
+      <h1><?= heading ?></h1>
+      <p><?= message ?></p>
+      <? if (details) { ?>
+        <div class="meta"><?= details ?></div>
+      <? } ?>
+      <? if (sheetUrl) { ?>
+        <a class="btn" href="<?= sheetUrl ?>">Open Manager Dashboard</a>
+      <? } ?>
+    </div>
+  </body>
+</html>
