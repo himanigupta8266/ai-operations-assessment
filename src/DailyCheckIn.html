@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top" />
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #F1F5F9;
+        color: #0F172A;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 16px;
+        box-sizing: border-box;
+      }
+      .card {
+        width: 100%;
+        max-width: 440px;
+        background: #FFFFFF;
+        border-radius: 14px;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        overflow: hidden;
+      }
+      .header {
+        background: #1E3A8A;
+        color: #FFFFFF;
+        padding: 20px 24px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.85;
+      }
+      .title {
+        font-size: 19px;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .body {
+        padding: 22px 24px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 6px;
+      }
+      select, textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        margin-bottom: 16px;
+        background: #F8FAFC;
+      }
+      select:focus, textarea:focus {
+        outline: none;
+        border-color: #1E3A8A;
+        background: #FFFFFF;
+      }
+      .btn {
+        width: 100%;
+        padding: 12px 16px;
+        background: #0F766E;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .status-box {
+        margin-top: 14px;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        display: none;
+      }
+      .status-ok {
+        background: #DCFCE7;
+        color: #166534;
+        border: 1px solid #BBF7D0;
+      }
+      .status-err {
+        background: #FEE2E2;
+        color: #991B1B;
+        border: 1px solid #FECACA;
+      }
+      .empty {
+        padding: 16px;
+        background: #F8FAFC;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #475569;
+        text-align: center;
+      }
+      .footer {
+        padding: 12px 24px;
+        background: #F8FAFC;
+        border-top: 1px solid #E2E8F0;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      a { color: #1E3A8A; text-decoration: none; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <div class="eyebrow">AI Operations • Daily Operations</div>
+        <div class="title">1-Click WhatsApp Update Check-In</div>
+      </div>
+      <div class="body">
+        <div id="formContainer">
+          <label for="cycleSelect">Pending Daily Task</label>
+          <select id="cycleSelect"></select>
+
+          <label for="noteInput">WhatsApp Update Summary (Optional)</label>
+          <textarea id="noteInput" rows="3" placeholder="e.g., Shared morning dispatch & blocker update in Ops WhatsApp group"></textarea>
+
+          <button id="submitBtn" class="btn" onclick="submitCheckIn()">Confirm WhatsApp Update &amp; Complete</button>
+          <div id="statusBox" class="status-box"></div>
+        </div>
+        <div id="emptyContainer" class="empty" style="display:none;">
+          All daily operational tasks are currently completed. Nothing pending!
+        </div>
+      </div>
+      <div class="footer">
+        <span>Zero duplicate entry</span>
+        <? if (sheetUrl) { ?>
+          <a href="<?= sheetUrl ?>" target="_blank">Open Sheet</a>
+        <? } ?>
+      </div>
+    </div>
+
+    <script>
+      var tasks = <?!= tasksJson ?>;
+      var preselected = "<?= preselectedTaskId ?>";
+
+      function init() {
+        var select = document.getElementById('cycleSelect');
+        if (!tasks || tasks.length === 0) {
+          document.getElementById('formContainer').style.display = 'none';
+          document.getElementById('emptyContainer').style.display = 'block';
+          return;
+        }
+        tasks.forEach(function (t) {
+          var opt = document.createElement('option');
+          opt.value = t.cycleId;
+          opt.text = t.taskName + ' — ' + t.assignedTo + ' (' + t.status + ')';
+          if (preselected && t.taskId === preselected) {
+            opt.selected = true;
+          }
+          select.appendChild(opt);
+        });
+      }
+
+      function submitCheckIn() {
+        var btn = document.getElementById('submitBtn');
+        var box = document.getElementById('statusBox');
+        var cycleId = document.getElementById('cycleSelect').value;
+        var note = document.getElementById('noteInput').value;
+
+        btn.disabled = true;
+        btn.textContent = 'Recording completion...';
+        box.style.display = 'none';
+
+        google.script.run
+          .withSuccessHandler(function (res) {
+            btn.disabled = false;
+            btn.textContent = 'Confirm WhatsApp Update & Complete';
+            box.style.display = 'block';
+            if (res && res.ok) {
+              box.className = 'status-box status-ok';
+              box.textContent = 'Completed "' + res.taskName + '" at ' + res.completedAt + '. Next due: ' + res.nextDueDate;
+            } else {
+              box.className = 'status-box status-err';
+              box.textContent = (res && res.error) || 'Unable to complete task.';
+            }
+          })
+          .withFailureHandler(function (err) {
+            btn.disabled = false;
+            btn.textContent = 'Confirm WhatsApp Update & Complete';
+            box.style.display = 'block';
+            box.className = 'status-box status-err';
+            box.textContent = err.message || 'Unexpected error.';
+          })
+          .submitDailyCheckIn(cycleId, note);
+      }
+
+      init();
+    </script>
+  </body>
+</html>
