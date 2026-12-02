@@ -92,7 +92,15 @@ function createGasMock() {
       },
       insertCheckboxes: () => api,
       merge: () => api,
-      createFilter: () => { sheetObj._filter = true; return {}; },
+      createFilter: () => {
+        sheetObj._filter = {
+          _criteria: {},
+          setColumnFilterCriteria: (col, crit) => { sheetObj._filter._criteria[col] = crit; },
+          removeColumnFilterCriteria: (col) => { delete sheetObj._filter._criteria[col]; },
+          remove: () => { sheetObj._filter = null; }
+        };
+        return sheetObj._filter;
+      },
       setBackground: () => api,
       setFontColor: () => api,
       setFontFamily: () => api,
@@ -103,7 +111,9 @@ function createGasMock() {
       setWrap: () => api,
       setBorder: () => api,
       setDataValidation: () => api,
-      setNumberFormat: () => api
+      setNumberFormat: () => api,
+      applyRowBanding: () => api,
+      protect: () => ({ setDescription: () => {}, setWarningOnly: () => {} })
     };
     return api;
   }
@@ -155,7 +165,12 @@ function createGasMock() {
       setHiddenGridlines: () => sheetObj,
       setRowHeight: () => sheetObj,
       setColumnWidth: () => sheetObj,
-      setFrozenRows: () => sheetObj
+      hideColumns: () => sheetObj,
+      showColumns: () => sheetObj,
+      setFrozenRows: () => sheetObj,
+      getCharts: () => [],
+      getProtections: () => [],
+      getBandings: () => []
     };
     return sheetObj;
   }
@@ -220,6 +235,9 @@ function createGasMock() {
       BorderStyle: { SOLID: 'SOLID' },
       newConditionalFormatRule: makeRuleBuilder,
       newDataValidation: makeValidationBuilder,
+      newFilterCriteria: () => ({
+        whenTextEqualTo: (v) => ({ value: v, build: () => ({ value: v }) })
+      }),
       getUi: () => ({ createMenu: () => ({ addItem: () => ({}), addSeparator: () => ({}), addToUi: () => {} }) })
     },
     Utilities: {
@@ -256,7 +274,7 @@ function createGasMock() {
     },
     Session: {
       getScriptTimeZone: () => 'Asia/Kolkata',
-      getActiveUser: () => ({ getEmail: () => 'employee.b@gmail.com' })
+      getActiveUser: () => ({ getEmail: () => 'diya.nair@aioperations.io' })
     },
     MailApp: {
       sendEmail: (payload) => { sentEmails.push(payload); }

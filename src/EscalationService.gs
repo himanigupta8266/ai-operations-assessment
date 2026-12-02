@@ -202,7 +202,7 @@ const EscalationService = (function () {
         }
       );
 
-      const reviewer = ackBy || settings.MANAGER_NAME || 'Operations Manager';
+      const reviewer = ackBy || settings.MANAGER_NAME || 'Priya Kapoor (Ops Manager)';
       const detailText = 'Reviewed by ' + reviewer + (notes ? ' — Note: ' + notes : '');
 
       SheetRepository.appendRecord(Config.SHEETS.ESCALATION_LOG, Config.LAYOUT.LOG_HEADER_ROW, {
@@ -218,7 +218,11 @@ const EscalationService = (function () {
         'Email Dispatched': false
       });
 
-      refreshManagerQueueInternal(now);
+      const noteOverrides = {};
+      if (notes) {
+        noteOverrides[String(cycleId).trim()] = String(notes).trim();
+      }
+      refreshManagerQueueInternal(now, noteOverrides);
 
       return {
         ok: true,
@@ -232,9 +236,9 @@ const EscalationService = (function () {
 
   /**
    * Syncs the Attention Queue in Manager Dashboard with all overdue, alerted, or escalated open items.
-   * Preserves any existing Manager Notes entered on the dashboard.
+   * Preserves any existing Manager Notes entered on the dashboard and applies optional note overrides.
    */
-  function refreshManagerQueueInternal(referenceNow) {
+  function refreshManagerQueueInternal(referenceNow, overrideNotesByCycle) {
     const now = referenceNow ? new Date(referenceNow) : new Date();
     const settings = SheetRepository.getSettings();
     const tz = DateUtils.getTimeZone(settings);
@@ -247,6 +251,13 @@ const EscalationService = (function () {
         notesByCycle[String(r['Cycle ID']).trim()] = r['Manager Notes'];
       }
     });
+    if (overrideNotesByCycle) {
+      Object.keys(overrideNotesByCycle).forEach(function (k) {
+        if (overrideNotesByCycle[k]) {
+          notesByCycle[String(k).trim()] = overrideNotesByCycle[k];
+        }
+      });
+    }
 
     const attentionRows = pendingTable.rows
       .filter(function (r) {
@@ -258,6 +269,14 @@ const EscalationService = (function () {
         const dueDt = DateUtils.combineDateAndTime(r['Due Date'], r['Due Time'], tz);
         const hrsOverdue = dueDt ? Math.max(0, DateUtils.diffHours(now, dueDt)).toFixed(1) : '0.0';
         const cId = String(r['Cycle ID']).trim();
+        let slaStage = 'Overdue (Pre-Alert)';
+        if (r['Escalated At']) {
+          slaStage = 'Stage 2: Leadership Escalated';
+        } else if (r['Manager Ack At']) {
+          slaStage = 'Stage 1: Manager Acked';
+        } else if (r['Manager Alert Sent At']) {
+          slaStage = 'Stage 1: Manager Alerted';
+        }
         return {
           'Cycle ID': cId,
           'Task ID': r['Task ID'],
@@ -269,6 +288,7 @@ const EscalationService = (function () {
           'Status': r['Status'],
           'Alert / Ack Status': r['Alert / Ack Status'],
           'Hours Overdue': hrsOverdue,
+          'SLA Stage': slaStage,
           'Manager Ack': Boolean(r['Manager Ack']),
           'Manager Notes': notesByCycle[cId] || '',
           'Ack Timestamp': r['Manager Ack At'] || ''

@@ -9,7 +9,7 @@ function onOpen() {
     .addItem('Sync Pending Cycles Now', 'menuSyncCycles')
     .addItem('Run SLA & Escalation Check', 'menuRunSLACheck')
     .addSeparator()
-    .addItem('Run All 8 Verification Tests', 'menuRunAllTests')
+    .addItem('Run All 12 Verification Tests', 'menuRunAllTests')
     .addItem('Install Automatic Triggers', 'menuInstallTriggers')
     .addSeparator()
     .addItem('Initialize / Reset Workbook', 'menuInitializeWorkbook')
@@ -28,10 +28,31 @@ function onEdit(e) {
 
   if (e.range.getNumRows() > 1 || e.range.getNumColumns() > 1) return;
 
-  if (sheetName === Config.SHEETS.PENDING_TASKS && row >= Config.LAYOUT.PENDING_DATA_START_ROW) {
-    handlePendingTasksEdit(sheet, row, col, e.value);
+  if (sheetName === Config.SHEETS.PENDING_TASKS) {
+    if (row === 5 && (col === 13 || col === 14)) {
+      handlePendingEmployeeFilter(sheet, e.value);
+      return;
+    }
+    if (row >= Config.LAYOUT.PENDING_DATA_START_ROW) {
+      handlePendingTasksEdit(sheet, row, col, e.value);
+    }
   } else if (sheetName === Config.SHEETS.MANAGER_DASHBOARD && row >= Config.LAYOUT.DASHBOARD_QUEUE_START_ROW) {
     handleManagerDashboardEdit(sheet, row, col, e.value);
+  }
+}
+
+function handlePendingEmployeeFilter(sheet, selectedValue) {
+  const filter = sheet.getFilter();
+  if (!filter) return;
+  const assignedCol = Config.HEADERS.PENDING_TASKS.indexOf('Assigned To') + 1;
+  const choice = String(selectedValue || '').trim();
+  if (!choice || choice === 'All Employees') {
+    filter.removeColumnFilterCriteria(assignedCol);
+  } else {
+    const criteria = SpreadsheetApp.newFilterCriteria()
+      .whenTextEqualTo(choice)
+      .build();
+    filter.setColumnFilterCriteria(assignedCol, criteria);
   }
 }
 
@@ -47,7 +68,7 @@ function handlePendingTasksEdit(sheet, row, col, rawValue) {
     const reqProof = String(sheet.getRange(row, headers.indexOf('Required Proof') + 1).getValue()).trim();
     const status = String(sheet.getRange(row, headers.indexOf('Status') + 1).getValue()).trim();
     if (status === Config.STATUS.COMPLETED) return;
-    if (reqProof === Config.PROOF_TYPE.TICKET_ID) {
+    if (reqProof === Config.PROOF_TYPE.TICKET_ID || (reqProof === Config.PROOF_TYPE.WHATSAPP_UPDATE && proofText.length >= 3)) {
       const res = TaskService.completeTaskRow(row, { proofValue: proofText });
       notifyEditResult(res);
     }

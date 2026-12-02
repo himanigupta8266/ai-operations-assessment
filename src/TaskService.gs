@@ -63,6 +63,7 @@ const TaskService = (function () {
       const completedBy = opts.completedBy || resolveActorName(row['Assigned To']);
       const completedAtStr = DateUtils.formatDateTime(now, tz);
       const channel = opts.channel || 'In-Sheet (Pending Tasks)';
+      const verificationStatus = determineVerificationStatus(proofType, proofValue, opts);
 
       // Compute SLA status at completion time
       const dueDateTime = DateUtils.combineDateAndTime(row['Due Date'], row['Due Time'], tz);
@@ -89,7 +90,8 @@ const TaskService = (function () {
           'Ticket ID / Proof': proofValue,
           'Mark Done': true,
           'Completed By': completedBy,
-          'Completed At': completedAtStr
+          'Completed At': completedAtStr,
+          'Verification Status': verificationStatus
         }
       );
 
@@ -111,6 +113,7 @@ const TaskService = (function () {
         'Proof Type': proofType,
         'Ticket ID / Proof': proofValue,
         'Completion Channel': channel,
+        'Verification Status': verificationStatus,
         'SLA Status': slaStatus,
         'Manager Alerted': wasAlerted ? 'Yes' : 'No',
         'Manager Acknowledged': wasAcked ? 'Yes' : 'No'
@@ -147,10 +150,29 @@ const TaskService = (function () {
         proofValue: proofValue,
         completedBy: completedBy,
         completedAt: completedAtStr,
+        verificationStatus: verificationStatus,
         slaStatus: slaStatus,
         nextDueDate: nextCycle ? nextCycle.nextDueDate : ''
       };
     });
+  }
+
+  function determineVerificationStatus(proofType, proofValue, opts) {
+    if (proofType === Config.PROOF_TYPE.TICKET_ID) {
+      return Config.VERIFICATION_STATUS.TICKET_LOGGED;
+    }
+    if (opts && opts.independentlyVerified) {
+      return Config.VERIFICATION_STATUS.INDEPENDENTLY_VERIFIED;
+    }
+    const lower = String(proofValue || '').toLowerCase();
+    const hasIndependentProof =
+      lower.indexOf('https://wa.me/') !== -1 ||
+      lower.indexOf('https://chat.whatsapp.com/') !== -1 ||
+      lower.indexOf('wa-msg:') !== -1 ||
+      lower.indexOf('[verified]') !== -1;
+    return hasIndependentProof
+      ? Config.VERIFICATION_STATUS.INDEPENDENTLY_VERIFIED
+      : Config.VERIFICATION_STATUS.EMPLOYEE_CONFIRMED;
   }
 
   /**

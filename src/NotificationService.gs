@@ -47,7 +47,9 @@ const NotificationService = (function () {
       'Open Manager Dashboard'
     );
 
-    return dispatchEmail(recipient, '', subject, htmlBody, settings);
+    const res = dispatchEmail(recipient, '', subject, htmlBody, settings);
+    res.itemCount = items.length;
+    return res;
   }
 
   function sendLeadershipEscalationEmail(items, settings) {
@@ -92,7 +94,9 @@ const NotificationService = (function () {
       'Review Escalation Log'
     );
 
-    return dispatchEmail(recipient, cc, subject, htmlBody, settings);
+    const res = dispatchEmail(recipient, cc, subject, htmlBody, settings);
+    res.itemCount = items.length;
+    return res;
   }
 
   function dispatchEmail(to, cc, subject, htmlBody, settings) {

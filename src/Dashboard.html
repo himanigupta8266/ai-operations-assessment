@@ -4,16 +4,15 @@
     <base target="_top" />
     <style>
       :root {
-        --sidebar-bg: #0B1120;
-        --sidebar-hover: rgba(255, 255, 255, 0.07);
-        --sidebar-active: linear-gradient(135deg, #4F46E5, #0EA5E9);
-        --canvas: #F4F6FB;
+        --navy: #0F172A;
+        --indigo: #1E3A8A;
+        --teal: #0F766E;
+        --canvas: #F1F5F9;
         --surface: #FFFFFF;
         --surface-soft: #F8FAFC;
         --border: #E2E8F0;
         --text: #0F172A;
         --muted: #64748B;
-        --indigo: #4F46E5;
       }
       * { box-sizing: border-box; }
       body {
@@ -21,191 +20,213 @@
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         background: var(--canvas);
         color: var(--text);
-        line-height: 1.4;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
       }
-      .app { display: flex; min-height: 100vh; }
-      .sidebar {
-        width: 236px;
-        background: var(--sidebar-bg);
-        color: #E2E8F0;
-        padding: 22px 14px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        flex-shrink: 0;
+      .shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+      /* Top Command Bar */
+      .topbar {
+        background: var(--navy);
+        color: #FFFFFF;
+        padding: 14px 26px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
         position: sticky;
         top: 0;
-        height: 100vh;
+        z-index: 30;
       }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        padding: 4px 8px 20px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        margin-bottom: 16px;
-      }
-      .brand-mark {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #6366F1, #06B6D4);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        font-size: 14px;
-        color: #FFFFFF;
-        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
-      }
-      .brand-title { font-size: 15px; font-weight: 800; color: #FFFFFF; }
-      .brand-tag { font-size: 11px; color: #94A3B8; }
-      .nav { display: flex; flex-direction: column; gap: 4px; }
-      .nav-item {
-        border: none;
-        background: transparent;
-        color: #94A3B8;
-        padding: 10px 12px;
-        border-radius: 10px;
-        font-size: 13px;
-        font-weight: 600;
-        text-align: left;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .nav-item:hover { background: var(--sidebar-hover); color: #FFFFFF; }
-      .nav-item.active {
-        background: var(--sidebar-active);
-        color: #FFFFFF;
-        box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
-      }
-      .nav-count {
-        font-size: 11px;
-        padding: 2px 7px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.14);
-        color: #FFFFFF;
-      }
-      .sidebar-foot {
-        padding: 12px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        font-size: 12px;
-      }
-      .live-dot {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #10B981;
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
-        margin-right: 6px;
-      }
-      .main {
-        flex: 1;
-        min-width: 0;
-        padding: 22px 26px 36px;
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-      }
-      .topbar {
+      .topbar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
         gap: 12px;
       }
-      .page-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
-      .top-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #2563EB, #0F766E);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 14px;
+        color: #FFFFFF;
+        letter-spacing: 0.04em;
+      }
+      .brand-title { font-size: 16px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.01em; }
+      .brand-sub { font-size: 12px; color: #94A3B8; }
+      .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
       .clock-chip {
-        background: #FFFFFF;
-        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 999px;
-        padding: 7px 14px;
+        padding: 6px 12px;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 600;
+        color: #E2E8F0;
         display: inline-flex;
         align-items: center;
+        gap: 6px;
       }
+      .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; display: inline-block; }
+
+      /* Subnav Tabs */
+      .subnav-wrap {
+        background: #FFFFFF;
+        border-bottom: 1px solid var(--border);
+        padding: 0 26px;
+      }
+      .subnav {
+        max-width: 1440px;
+        margin: 0 auto;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 10px 0;
+      }
+      .tab-btn {
+        border: 1px solid transparent;
+        background: transparent;
+        color: #475569;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      .tab-btn:hover { background: #F1F5F9; color: var(--navy); }
+      .tab-btn.active { background: var(--indigo); color: #FFFFFF; }
+      .tab-count {
+        font-size: 11px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.08);
+        color: inherit;
+      }
+      .tab-btn.active .tab-count { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
+
+      /* Main Content */
+      .main {
+        max-width: 1440px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px 26px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      /* Buttons */
       .btn {
         border: none;
-        border-radius: 10px;
+        border-radius: 8px;
         padding: 8px 14px;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 600;
         cursor: pointer;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 6px;
       }
-      .btn-primary { background: linear-gradient(135deg, #4F46E5, #6366F1); color: #FFFFFF; }
-      .btn-emerald { background: linear-gradient(135deg, #059669, #10B981); color: #FFFFFF; }
-      .btn-cyan { background: linear-gradient(135deg, #0891B2, #06B6D4); color: #FFFFFF; }
+      .btn-primary { background: #2563EB; color: #FFFFFF; }
+      .btn-indigo { background: var(--indigo); color: #FFFFFF; }
+      .btn-teal { background: var(--teal); color: #FFFFFF; }
+      .btn-emerald { background: #16A34A; color: #FFFFFF; }
       .btn-amber { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
-      .btn-soft { background: #FFFFFF; color: var(--text); border: 1px solid var(--border); }
-      .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+      .btn-ghost { background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18); }
+      .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+      .btn:hover { opacity: 0.92; }
 
-      .pipeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-      .stage {
-        background: #FFFFFF;
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 13px 14px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .stage.s-alert { border-color: #FCD34D; background: linear-gradient(135deg, #FFFFFF, #FFFBEB); }
-      .stage.s-esc { border-color: #FDA4AF; background: linear-gradient(135deg, #FFFFFF, #FFF1F2); }
-      .stage.s-done { border-color: #6EE7B7; background: linear-gradient(135deg, #FFFFFF, #ECFDF5); }
-      .stage-kicker { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-      .stage-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
-      .stage-val { font-size: 20px; font-weight: 800; }
-
-      .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      /* 6-card KPI grid */
+      .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
       .kpi {
-        background: #FFFFFF;
+        background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 16px 18px;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        border-top: 3px solid var(--indigo);
+        border-radius: 12px;
+        padding: 14px 15px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       }
-      .kpi::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
-      .kpi-indigo::before { background: linear-gradient(90deg, #4F46E5, #06B6D4); }
-      .kpi-amber::before { background: linear-gradient(90deg, #F59E0B, #FB923C); }
-      .kpi-rose::before { background: linear-gradient(90deg, #E11D48, #F43F5E); }
-      .kpi-emerald::before { background: linear-gradient(90deg, #059669, #34D399); }
-      .kpi-top { display: flex; justify-content: space-between; align-items: center; }
-      .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
-      .kpi-icon { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
-      .ki-indigo { background: #EEF2FF; color: #4F46E5; }
-      .ki-amber { background: #FEF3C7; color: #D97706; }
-      .ki-rose { background: #FFE4E6; color: #E11D48; }
-      .ki-emerald { background: #D1FAE5; color: #059669; }
-      .kpi-val { font-size: 30px; font-weight: 800; margin-top: 8px; }
-      .kpi-chip { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+      .kpi-yellow { border-top-color: #EAB308; }
+      .kpi-red { border-top-color: #DC2626; }
+      .kpi-orange { border-top-color: #EA580C; }
+      .kpi-amber { border-top-color: #D97706; }
+      .kpi-green { border-top-color: #16A34A; }
+      .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+      .kpi-val { font-size: 26px; font-weight: 800; margin-top: 5px; color: var(--text); }
+      .kpi-chip { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
+      /* Cards & Grids */
       .card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 16px;
+        border-radius: 12px;
         padding: 18px 20px;
-        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       }
-      .card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-      .card-title { font-size: 15px; font-weight: 800; margin: 0; }
-      .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .card-title { font-size: 15px; font-weight: 700; margin: 0; color: var(--navy); }
+      .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .grid-3-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+
+      /* Analytics Bars & Policy List */
+      .cadence-list { display: flex; flex-direction: column; gap: 12px; }
+      .cadence-row { display: flex; flex-direction: column; gap: 5px; }
+      .cadence-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+      .bar-track { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; display: flex; }
+      .bar-seg-done { background: #16A34A; }
+      .bar-seg-open { background: #EAB308; }
+      .bar-seg-over { background: #DC2626; }
+
+      .verif-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+      .verif-box {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .verif-num { font-size: 20px; font-weight: 800; color: var(--navy); }
+      .verif-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+      .sla-list { display: flex; flex-direction: column; gap: 8px; }
+      .sla-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: var(--surface-soft);
+        border: 1px solid #E2E8F0;
+        font-size: 12px;
+      }
+      .sla-stage { font-weight: 700; color: var(--navy); }
+      .sla-win { font-weight: 700; color: var(--indigo); white-space: nowrap; }
+
+      /* Filters & Controls */
+      .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
       .pill-btn {
         background: var(--surface-soft);
         border: 1px solid var(--border);
-        color: var(--muted);
+        color: #475569;
         border-radius: 999px;
         padding: 5px 12px;
         font-size: 12px;
@@ -213,145 +234,227 @@
         cursor: pointer;
       }
       .pill-btn.active { background: var(--indigo); border-color: var(--indigo); color: #FFFFFF; }
+      select.control, input.control {
+        padding: 6px 10px;
+        border: 1px solid #CBD5E1;
+        border-radius: 7px;
+        font-size: 12px;
+        background: #FFFFFF;
+        color: var(--navy);
+      }
+      input.control:focus, select.control:focus { outline: none; border-color: var(--indigo); }
+
+      /* Tables */
       .table-wrap { overflow-x: auto; }
       table { width: 100%; border-collapse: collapse; font-size: 13px; }
       th {
         text-align: left;
-        padding: 10px 12px;
-        background: var(--surface-soft);
-        color: var(--muted);
+        padding: 9px 11px;
+        background: var(--indigo);
+        color: #FFFFFF;
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        border-bottom: 1px solid var(--border);
+        letter-spacing: 0.04em;
         white-space: nowrap;
       }
-      td { padding: 11px 12px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+      th:first-child { border-top-left-radius: 7px; }
+      th:last-child { border-top-right-radius: 7px; }
+      td { padding: 10px 11px; border-bottom: 1px solid #EEF2F7; vertical-align: middle; }
+      tbody tr:nth-child(even) { background: #F8FAFC; }
       tbody tr:last-child td { border-bottom: none; }
+
       .avatar {
         display: inline-flex; align-items: center; justify-content: center;
-        width: 26px; height: 26px; border-radius: 8px; font-size: 11px; font-weight: 800; margin-right: 7px;
+        width: 24px; height: 24px; border-radius: 6px; font-size: 11px; font-weight: 700; margin-right: 7px;
       }
       .av-0 { background: #E0E7FF; color: #3730A3; }
       .av-1 { background: #CFFAFE; color: #155E75; }
       .av-2 { background: #FCE7F3; color: #9D174D; }
       .av-3 { background: #FEF3C7; color: #92400E; }
-      .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-      .b-due { background: #E0F2FE; color: #0369A1; }
-      .b-over { background: #FEF3C7; color: #B45309; }
-      .b-esc { background: #FFE4E6; color: #BE123C; }
-      .b-done { background: #D1FAE5; color: #047857; }
+
+      .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+      .b-pending { background: #FEF9C3; color: #854D0E; }
+      .b-over { background: #FEE2E2; color: #991B1B; }
+      .b-esc { background: #FFEDD5; color: #9A3412; }
+      .b-done { background: #DCFCE7; color: #166534; }
       .b-none { background: #F1F5F9; color: #475569; }
+      .b-p1 { background: #FEE2E2; color: #991B1B; }
+      .b-p2 { background: #DBEAFE; color: #1E40AF; }
+
       .inline-form { display: flex; gap: 6px; align-items: center; }
-      input[type="text"] {
-        padding: 6px 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 12px; width: 145px; background: #F8FAFC;
+      .inline-form input[type="text"] {
+        padding: 6px 9px; border: 1px solid #CBD5E1; border-radius: 7px; font-size: 12px; width: 150px; background: #FFFFFF;
       }
-      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-      .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 13px; }
+      .inline-form input[type="text"]:focus { outline: none; border-color: var(--indigo); }
+
+      .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 13px; background: #F8FAFC; border-radius: 8px; }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #475569; }
       .hidden { display: none !important; }
       .toast {
-        position: fixed; bottom: 20px; right: 20px; background: #0B1120; color: #FFFFFF;
-        padding: 11px 16px; border-radius: 12px; font-size: 13px; display: none; z-index: 50;
+        position: fixed; bottom: 20px; right: 20px; background: #0F172A; color: #FFFFFF;
+        padding: 11px 16px; border-radius: 10px; font-size: 13px; display: none; z-index: 50;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
       }
-      @media (max-width: 1100px) {
-        .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+      @media (max-width: 1200px) {
+        .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-2, .grid-3-2 { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 680px) {
         .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .grid-2 { grid-template-columns: 1fr; }
-      }
-      @media (max-width: 820px) {
-        .app { flex-direction: column; }
-        .sidebar { width: 100%; height: auto; position: static; padding: 14px; }
-        .nav { flex-direction: row; flex-wrap: wrap; }
-        .sidebar-foot { display: none; }
+        .verif-pills { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
-    <div class="app">
-      <aside class="sidebar">
-        <div>
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-inner">
           <div class="brand">
             <div class="brand-mark">AI</div>
             <div>
-              <div class="brand-title">AI Operations</div>
-              <div class="brand-tag">Control Center</div>
+              <div class="brand-title">AI Operations — Recurring Task &amp; SLA Command Center</div>
+              <div class="brand-sub">Single-point employee updates, automated cycle rollovers &amp; tiered SLA escalation</div>
             </div>
           </div>
-          <nav class="nav">
-            <button class="nav-item active" onclick="setSection('all', this)">
-              <span>Overview</span>
-              <span class="nav-count" id="navAllCount">0</span>
-            </button>
-            <button class="nav-item" onclick="setSection('pending', this)">
-              <span>Pending Tasks</span>
-              <span class="nav-count" id="navOpenCount">0</span>
-            </button>
-            <button class="nav-item" onclick="setSection('manager', this)">
-              <span>Manager Queue</span>
-              <span class="nav-count" id="navQueueCount">0</span>
-            </button>
-            <button class="nav-item" onclick="setSection('schedules', this)">
-              <span>Schedules</span>
-              <span class="nav-count" id="navSchedCount">0</span>
-            </button>
-            <button class="nav-item" onclick="setSection('logs', this)">
-              <span>Audit Logs</span>
-              <span class="nav-count" id="navLogsCount">0</span>
-            </button>
-          </nav>
-        </div>
-        <div class="sidebar-foot">
-          <div style="font-weight:700;color:#FFFFFF;"><span class="live-dot"></span>Sheet Connected</div>
-          <div id="sideTz" style="color:#94A3B8;margin-top:4px;">Asia/Kolkata</div>
-        </div>
-      </aside>
-
-      <main class="main">
-        <header class="topbar">
-          <h1 class="page-title">AI Operations Dashboard</h1>
-          <div class="top-right">
+          <div class="top-actions">
             <span id="clockPill" class="clock-chip"><span class="live-dot"></span>Live</span>
-            <button class="btn btn-primary" onclick="runSyncAndSla()">Sync &amp; Evaluate SLAs</button>
-            <a class="btn btn-cyan" href="?action=checkin">1-Click Check-In</a>
+            <button class="btn btn-primary" onclick="runSyncAndSla()">Sync &amp; Check SLAs</button>
+            <? if (webAppUrl) { ?>
+              <a class="btn btn-teal" href="<?= webAppUrl ?>?action=checkin" target="_top">1-Click Check-In</a>
+            <? } ?>
             <? if (sheetUrl) { ?>
-              <a class="btn btn-soft" href="<?= sheetUrl ?>" target="_blank">Open Sheet</a>
+              <a class="btn btn-ghost" href="<?= sheetUrl ?>" target="_blank">Open Google Sheet</a>
             <? } ?>
           </div>
-        </header>
+        </div>
+      </header>
 
-        <section id="pipelineGrid" class="pipeline"></section>
+      <div class="subnav-wrap">
+        <nav class="subnav">
+          <button class="tab-btn active" onclick="setView('overview', this)">
+            <span>Command Overview</span>
+            <span class="tab-count" id="navAllCount">0</span>
+          </button>
+          <button class="tab-btn" onclick="setView('employee', this)">
+            <span>Employee Pending View</span>
+            <span class="tab-count" id="navOpenCount">0</span>
+          </button>
+          <button class="tab-btn" onclick="setView('manager', this)">
+            <span>Manager &amp; SLA Center</span>
+            <span class="tab-count" id="navQueueCount">0</span>
+          </button>
+          <button class="tab-btn" onclick="setView('schedules', this)">
+            <span>Task Master</span>
+            <span class="tab-count" id="navSchedCount">0</span>
+          </button>
+          <button class="tab-btn" onclick="setView('logs', this)">
+            <span>Audit &amp; Escalation Logs</span>
+            <span class="tab-count" id="navLogsCount">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <main class="main">
         <section id="kpiGrid" class="kpi-grid"></section>
 
+        <!-- Analytics & Governance Row -->
+        <section id="sec-analytics" class="grid-3-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Cadence Workload &amp; Compliance</h2>
+                <div class="card-sub">Live breakdown across Daily, 7-day, 15-day &amp; 30-day cycles</div>
+              </div>
+            </div>
+            <div id="cadenceWrap" class="cadence-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Proof Verification &amp; SLA Policy</h2>
+                <div class="card-sub">Completion proof tiers and automated escalation windows</div>
+              </div>
+            </div>
+            <div id="verifWrap" class="verif-pills"></div>
+            <div id="slaPolicyWrap" class="sla-list"></div>
+          </div>
+        </section>
+
+        <!-- Employee Single-Point Pending View -->
         <section id="sec-pending" class="card">
           <div class="card-head">
-            <h2 class="card-title">Pending Tasks</h2>
-            <div id="ownerFilters" class="filters"></div>
+            <div>
+              <h2 class="card-title">Employee Single-Point Pending Report</h2>
+              <div class="card-sub">Filter by owner or cadence and submit Ticket ID or 1-Click WhatsApp confirmation once</div>
+            </div>
+            <div class="toolbar">
+              <div id="ownerFilters" class="toolbar"></div>
+              <select id="freqFilter" class="control" onchange="renderPending()">
+                <option value="All">All Frequencies</option>
+                <option value="Daily">Daily</option>
+                <option value="Every 7 Days">Every 7 Days</option>
+                <option value="Every 15 Days">Every 15 Days</option>
+                <option value="Every 30 Days">Every 30 Days</option>
+              </select>
+              <input id="searchBox" class="control" type="text" placeholder="Search task or ID..." oninput="renderPending()" />
+            </div>
           </div>
           <div class="table-wrap" id="pendingTableWrap"></div>
         </section>
 
-        <section id="sec-manager-schedules" class="grid-2">
-          <div id="sec-manager" class="card">
-            <div class="card-head"><h2 class="card-title">Manager Dashboard</h2></div>
+        <!-- Manager Monitoring & Attention Queue -->
+        <section id="sec-manager" class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Team Member SLA Scorecard</h2>
+                <div class="card-sub">Aggregated workload and on-time compliance across all tasks</div>
+              </div>
+            </div>
             <div class="table-wrap" id="teamWrap"></div>
-            <div style="height:14px;"></div>
-            <div class="table-wrap" id="queueWrap"></div>
           </div>
-          <div id="sec-schedules" class="card">
-            <div class="card-head"><h2 class="card-title">Task Master</h2></div>
-            <div class="table-wrap" id="masterWrap"></div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Manager Attention &amp; Escalation Queue</h2>
+                <div class="card-sub">Overdue, manager-alerted, and escalated cycles requiring review</div>
+              </div>
+            </div>
+            <div class="table-wrap" id="queueWrap"></div>
           </div>
         </section>
 
+        <!-- Task Master -->
+        <section id="sec-schedules" class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Recurring Task Master Directory</h2>
+              <div class="card-sub">Configured cycle rules, working-day constraints, and auto-computed Next Due Dates</div>
+            </div>
+          </div>
+          <div class="table-wrap" id="masterWrap"></div>
+        </section>
+
+        <!-- Audit & Escalation Logs -->
         <section id="sec-logs" class="grid-2">
           <div class="card">
-            <div class="card-head"><h2 class="card-title">Escalation Log</h2></div>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">SLA Alert &amp; Escalation Log</h2>
+                <div class="card-sub">Same-day manager alerts, acknowledgements, and leadership notices</div>
+              </div>
+            </div>
             <div class="table-wrap" id="escalationWrap"></div>
           </div>
           <div class="card">
-            <div class="card-head"><h2 class="card-title">Completion Log</h2></div>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Immutable Completion Audit Log</h2>
+                <div class="card-sub">Actor, timestamp, proof, verification tier, and SLA adherence</div>
+              </div>
+            </div>
             <div class="table-wrap" id="completionWrap"></div>
           </div>
         </section>
@@ -378,30 +481,33 @@
         var el = document.getElementById('toast');
         el.textContent = msg;
         el.style.display = 'block';
-        setTimeout(function () { el.style.display = 'none'; }, 4000);
+        setTimeout(function () { el.style.display = 'none'; }, 4200);
       }
       function statusBadge(st) {
         var cls = 'b-none';
-        if (st === 'Due Today') cls = 'b-due';
-        else if (st === 'Overdue' || st === 'Manager Alerted' || st === 'Manager Alert') cls = 'b-over';
-        else if (st === 'Escalated' || st === 'Escalated to Leadership' || st === 'Leadership Escalation' || st === 'Action Needed') cls = 'b-esc';
+        if (st === 'Pending' || st === 'Due Today') cls = 'b-pending';
+        else if (st === 'Overdue' || st === 'Manager Alerted' || st === 'Manager Alert' || st === 'Action Needed') cls = 'b-over';
+        else if (st === 'Escalated' || st === 'Escalated to Leadership' || st === 'Leadership Escalation') cls = 'b-esc';
         else if (st === 'Completed' || st === 'Manager Acknowledged' || st === 'On Track' || st === 'On Time' || st === 'Resolved After Alert') cls = 'b-done';
-        return '<span class="badge ' + cls + '">● ' + esc(st || 'None') + '</span>';
+        return '<span class="badge ' + cls + '">' + esc(st || 'None') + '</span>';
       }
-      function setSection(sec, btnEl) {
-        document.querySelectorAll('.nav-item').forEach(function (b) { b.classList.remove('active'); });
+      function priorityBadge(p) {
+        var cls = String(p || '').indexOf('P1') !== -1 ? 'b-p1' : 'b-p2';
+        return '<span class="badge ' + cls + '">' + esc(p || 'P2 - Normal') + '</span>';
+      }
+      function setView(view, btnEl) {
+        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
         if (btnEl) btnEl.classList.add('active');
-        var showAll = sec === 'all';
-        document.getElementById('sec-pending').classList.toggle('hidden', !(showAll || sec === 'pending'));
-        document.getElementById('sec-manager').classList.toggle('hidden', !(showAll || sec === 'manager'));
-        document.getElementById('sec-schedules').classList.toggle('hidden', !(showAll || sec === 'schedules'));
-        document.getElementById('sec-manager-schedules').classList.toggle('hidden', !(showAll || sec === 'manager' || sec === 'schedules'));
-        document.getElementById('sec-logs').classList.toggle('hidden', !(showAll || sec === 'logs'));
+        var all = view === 'overview';
+        document.getElementById('sec-analytics').classList.toggle('hidden', !all);
+        document.getElementById('sec-pending').classList.toggle('hidden', !(all || view === 'employee'));
+        document.getElementById('sec-manager').classList.toggle('hidden', !(all || view === 'manager'));
+        document.getElementById('sec-schedules').classList.toggle('hidden', !(all || view === 'schedules'));
+        document.getElementById('sec-logs').classList.toggle('hidden', !(all || view === 'logs'));
       }
 
       function renderAll() {
-        document.getElementById('clockPill').innerHTML = '<span class="live-dot"></span>' + esc(state.generatedAt);
-        document.getElementById('sideTz').textContent = state.timezone;
+        document.getElementById('clockPill').innerHTML = '<span class="live-dot"></span>' + esc(state.generatedAt + ' • ' + state.timezone);
         var k = state.kpis;
         document.getElementById('navAllCount').textContent = k.openCycles;
         document.getElementById('navOpenCount').textContent = k.openCycles;
@@ -409,38 +515,57 @@
         document.getElementById('navSchedCount').textContent = state.taskMaster.length;
         document.getElementById('navLogsCount').textContent = state.escalationLog.length + state.completionLog.length;
 
-        renderPipeline();
         renderKpis();
+        renderAnalytics();
         renderPending();
         renderTeamAndQueue();
         renderMaster();
         renderLogs();
       }
 
-      function renderPipeline() {
-        var k = state.kpis;
-        var stages = [
-          { kicker: '01 • Rules', name: 'Task Master', val: k.activeTasks, cls: '' },
-          { kicker: '02 • Active', name: 'Pending', val: k.openCycles, cls: '' },
-          { kicker: '03 • +1h SLA', name: 'Alerted', val: k.managerAlerts, cls: k.managerAlerts > 0 ? 's-alert' : '' },
-          { kicker: '04 • +4h/24h', name: 'Escalated', val: k.leadershipEscalations, cls: k.leadershipEscalations > 0 ? 's-esc' : '' },
-          { kicker: '05 • Rollover', name: 'Completed', val: k.completedTotal, cls: k.completedTotal > 0 ? 's-done' : '' }
-        ];
-        document.getElementById('pipelineGrid').innerHTML = stages.map(function (s) {
-          return '<div class="stage ' + s.cls + '"><div><div class="stage-kicker">' + esc(s.kicker) + '</div><div class="stage-name">' + esc(s.name) + '</div></div><div class="stage-val">' + esc(s.val) + '</div></div>';
-        }).join('');
-      }
-
       function renderKpis() {
         var k = state.kpis;
         var cards = [
-          { label: 'Open Cycles', val: k.openCycles, chip: k.dueToday + ' due today', cls: 'kpi-indigo', icls: 'ki-indigo', icon: '◷' },
-          { label: 'Overdue', val: k.overdue, chip: k.managerAlerts + ' alert(s)', cls: 'kpi-amber', icls: 'ki-amber', icon: '!' },
-          { label: 'Escalated', val: k.escalated, chip: k.leadershipEscalations + ' notice(s)', cls: 'kpi-rose', icls: 'ki-rose', icon: '▲' },
-          { label: 'Completed', val: k.completedTotal, chip: k.completedInView + ' in view', cls: 'kpi-emerald', icls: 'ki-emerald', icon: '✓' }
+          { label: 'Active Tasks', val: k.activeTasks, chip: state.teamSummary.length + ' team members', cls: '' },
+          { label: 'Pending / Due', val: k.dueToday + (k.pendingFuture || 0), chip: k.openCycles + ' open cycle(s)', cls: 'kpi-yellow' },
+          { label: 'Overdue', val: k.overdue, chip: k.managerAlerts + ' manager alert(s)', cls: 'kpi-red' },
+          { label: 'Escalated', val: k.escalated, chip: k.leadershipEscalations + ' leadership notice(s)', cls: 'kpi-orange' },
+          { label: 'Pending Mgr Ack', val: k.pendingManagerAck || 0, chip: 'Awaiting manager review', cls: 'kpi-amber' },
+          { label: 'Completed', val: k.completedTotal, chip: (k.onTimeRatePct || 100) + '% on-time SLA', cls: 'kpi-green' }
         ];
         document.getElementById('kpiGrid').innerHTML = cards.map(function (c) {
-          return '<div class="kpi ' + c.cls + '"><div class="kpi-top"><span class="kpi-label">' + esc(c.label) + '</span><span class="kpi-icon ' + c.icls + '">' + c.icon + '</span></div><div class="kpi-val">' + esc(c.val) + '</div><div class="kpi-chip">' + esc(c.chip) + '</div></div>';
+          return '<div class="kpi ' + c.cls + '"><div class="kpi-label">' + esc(c.label) + '</div><div class="kpi-val">' + esc(c.val) + '</div><div class="kpi-chip">' + esc(c.chip) + '</div></div>';
+        }).join('');
+      }
+
+      function renderAnalytics() {
+        var cHtml = (state.cadenceSummary || []).map(function (c) {
+          var total = Math.max(1, c.completedTotal + c.openCycles);
+          var doneW = Math.round((c.completedTotal / total) * 100);
+          var overW = Math.round((c.overdueOrEscalated / total) * 100);
+          var openW = Math.max(0, 100 - doneW - overW);
+          return '<div class="cadence-row">' +
+            '<div class="cadence-meta">' +
+              '<span><strong>' + esc(c.frequency) + '</strong> <span style="color:var(--muted);">(' + esc(c.proofType) + ' • ' + c.activeTasks + ' tasks)</span></span>' +
+              '<span style="color:var(--muted);">' + c.completedTotal + ' done • ' + c.openCycles + ' open • ' + c.overdueOrEscalated + ' overdue</span>' +
+            '</div>' +
+            '<div class="bar-track">' +
+              '<div class="bar-seg-done" style="width:' + doneW + '%;"></div>' +
+              '<div class="bar-seg-open" style="width:' + openW + '%;"></div>' +
+              '<div class="bar-seg-over" style="width:' + overW + '%;"></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+        document.getElementById('cadenceWrap').innerHTML = cHtml || '<div class="empty">No cadence metrics available.</div>';
+
+        var v = state.verificationSummary || { ticketProvided: 0, independentlyVerified: 0, employeeConfirmed: 0 };
+        document.getElementById('verifWrap').innerHTML =
+          '<div class="verif-box"><div class="verif-num">' + v.ticketProvided + '</div><div class="verif-lbl">Portal Ticket IDs</div></div>' +
+          '<div class="verif-box"><div class="verif-num">' + v.independentlyVerified + '</div><div class="verif-lbl">Verified WA Links</div></div>' +
+          '<div class="verif-box"><div class="verif-num">' + v.employeeConfirmed + '</div><div class="verif-lbl">1-Click Confirmed</div></div>';
+
+        document.getElementById('slaPolicyWrap').innerHTML = (state.slaPolicy || []).map(function (s) {
+          return '<div class="sla-item"><div><div class="sla-stage">' + esc(s.stage) + '</div><div style="color:var(--muted);">' + esc(s.detail) + '</div></div><div class="sla-win">' + esc(s.window) + '</div></div>';
         }).join('');
       }
 
@@ -452,60 +577,103 @@
         document.getElementById('ownerFilters').innerHTML = owners.map(function (o) {
           return '<button class="pill-btn ' + (selectedOwner === o ? 'active' : '') + '" onclick="setOwner(\'' + esc(o) + '\')">' + esc(o) + '</button>';
         }).join('');
+
+        var freqVal = document.getElementById('freqFilter').value || 'All';
+        var q = String(document.getElementById('searchBox').value || '').trim().toLowerCase();
+
         var rows = state.pendingTasks.filter(function (t) {
-          return selectedOwner === 'All' || t.assignedTo === selectedOwner;
+          if (selectedOwner !== 'All' && t.assignedTo !== selectedOwner) return false;
+          if (freqVal !== 'All' && t.frequency !== freqVal) return false;
+          if (q && (t.taskName.toLowerCase().indexOf(q) === -1 && t.taskId.toLowerCase().indexOf(q) === -1 && t.cycleId.toLowerCase().indexOf(q) === -1)) return false;
+          return true;
         });
+
         if (!rows.length) {
-          document.getElementById('pendingTableWrap').innerHTML = '<div class="empty">No active cycles.</div>';
+          document.getElementById('pendingTableWrap').innerHTML = '<div class="empty">No matching cycles found.</div>';
           return;
         }
-        var html = '<table><thead><tr><th>Cycle</th><th>Task</th><th>Owner</th><th>Due</th><th>Status</th><th>Alert</th><th>Action</th></tr></thead><tbody>';
+        var html = '<table><thead><tr><th>Cycle</th><th>Task &amp; Priority</th><th>Owner</th><th>Due Cutoff</th><th>Status</th><th>Alert / Ack</th><th>Single-Point Action</th></tr></thead><tbody>';
         rows.forEach(function (r, idx) {
           var actionHtml = '';
           if (r.status === 'Completed') {
-            actionHtml = '<span style="color:#047857;font-weight:700;">' + esc(r.ticketIdProof) + '</span>';
+            actionHtml = '<div style="color:#166534;font-weight:700;">' + esc(r.ticketIdProof) + '</div>' +
+              '<div style="font-size:11px;color:var(--muted);">' + esc(r.verificationStatus) + '</div>';
           } else if (r.requiredProof === 'Ticket ID') {
-            actionHtml = '<div class="inline-form"><input type="text" id="proof_' + esc(r.cycleId) + '" placeholder="Ticket ID" />' +
-              '<button class="btn btn-primary btn-sm" onclick="completeTicket(\'' + esc(r.cycleId) + '\')">Complete</button></div>';
+            actionHtml = '<div class="inline-form"><input type="text" id="proof_' + esc(r.cycleId) + '" placeholder="Enter Ticket ID" />' +
+              '<button class="btn btn-indigo btn-sm" onclick="completeTicket(\'' + esc(r.cycleId) + '\')">Complete</button></div>';
           } else {
-            actionHtml = '<div class="inline-form"><input type="text" id="proof_' + esc(r.cycleId) + '" placeholder="Optional note" />' +
-              '<button class="btn btn-cyan btn-sm" onclick="completeDaily(\'' + esc(r.cycleId) + '\')">Check-In</button></div>';
+            actionHtml = '<div class="inline-form"><input type="text" id="proof_' + esc(r.cycleId) + '" placeholder="WA summary or wa.me link" />' +
+              '<button class="btn btn-teal btn-sm" onclick="completeDaily(\'' + esc(r.cycleId) + '\')">1-Click Done</button></div>';
           }
           if (r.status !== 'Completed' && r.managerAlertSentAt && !r.managerAck) {
             actionHtml += '<div style="margin-top:6px;"><button class="btn btn-amber btn-sm" onclick="ackTask(\'' + esc(r.cycleId) + '\')">Manager Ack</button></div>';
           }
-          html += '<tr><td class="mono">' + esc(r.cycleId) + '</td><td><strong>' + esc(r.taskName) + '</strong><div style="font-size:11px;color:var(--muted);">' + esc(r.frequency) + '</div></td><td>' + avatarBadge(r.assignedTo, idx) + esc(r.assignedTo) + '</td><td>' + esc(r.dueDate + ' ' + r.dueTime) + '</td><td>' + statusBadge(r.status) + '</td><td>' + statusBadge(r.alertAckStatus) + '</td><td>' + actionHtml + '</td></tr>';
+          html += '<tr>' +
+            '<td class="mono">' + esc(r.cycleId) + '</td>' +
+            '<td><strong>' + esc(r.taskName) + '</strong><div style="margin-top:3px;display:flex;gap:6px;align-items:center;">' + priorityBadge(r.priority) + '<span style="font-size:11px;color:var(--muted);">' + esc(r.frequency) + ' • ' + esc(r.requiredProof) + '</span></div></td>' +
+            '<td>' + avatarBadge(r.assignedTo, idx) + esc(r.assignedTo) + '</td>' +
+            '<td>' + esc(r.dueDate + ' ' + r.dueTime) + '</td>' +
+            '<td>' + statusBadge(r.status) + '</td>' +
+            '<td>' + statusBadge(r.alertAckStatus) + '</td>' +
+            '<td>' + actionHtml + '</td>' +
+          '</tr>';
         });
         html += '</tbody></table>';
         document.getElementById('pendingTableWrap').innerHTML = html;
       }
 
       function renderTeamAndQueue() {
-        var tHtml = '<table><thead><tr><th>Member</th><th>Due</th><th>Overdue</th><th>Escalated</th><th>Done</th><th>Health</th></tr></thead><tbody>';
+        var tHtml = '<table><thead><tr><th>Member</th><th>Tasks</th><th>Due</th><th>Overdue</th><th>Esc</th><th>Done</th><th>On-Time</th><th>Health</th></tr></thead><tbody>';
         state.teamSummary.forEach(function (m, idx) {
-          tHtml += '<tr><td>' + avatarBadge(m.member, idx) + '<strong>' + esc(m.member) + '</strong></td><td>' + m.dueToday + '</td><td>' + m.overdue + '</td><td>' + m.escalated + '</td><td>' + m.completedTotal + '</td><td>' + statusBadge(m.attentionNeeded) + '</td></tr>';
+          tHtml += '<tr>' +
+            '<td>' + avatarBadge(m.member, idx) + '<strong>' + esc(m.member) + '</strong></td>' +
+            '<td>' + m.activeTasks + '</td>' +
+            '<td>' + m.dueToday + '</td>' +
+            '<td>' + m.overdue + '</td>' +
+            '<td>' + m.escalated + '</td>' +
+            '<td>' + m.completedTotal + '</td>' +
+            '<td><strong>' + esc(m.onTimeRatePct) + '%</strong></td>' +
+            '<td>' + statusBadge(m.attentionNeeded) + '</td>' +
+          '</tr>';
         });
         tHtml += '</tbody></table>';
         document.getElementById('teamWrap').innerHTML = tHtml;
+
         if (!state.managerQueue.length) {
-          document.getElementById('queueWrap').innerHTML = '<div class="empty">Attention queue empty.</div>';
+          document.getElementById('queueWrap').innerHTML = '<div class="empty">Attention queue empty — all open cycles are within SLA.</div>';
           return;
         }
-        var qHtml = '<table><thead><tr><th>Overdue Item</th><th>Overdue</th><th>Status</th><th>Action</th></tr></thead><tbody>';
+        var qHtml = '<table><thead><tr><th>Overdue Item</th><th>Overdue</th><th>SLA Stage</th><th>Review Action</th></tr></thead><tbody>';
         state.managerQueue.forEach(function (q) {
-          var btn = q.managerAck
-            ? '<span style="color:#047857;font-weight:700;">' + esc(q.ackTimestamp) + '</span>'
-            : '<button class="btn btn-emerald btn-sm" onclick="ackTask(\'' + esc(q.cycleId) + '\')">Acknowledge</button>';
-          qHtml += '<tr><td><strong>' + esc(q.taskName) + '</strong><div class="mono">' + esc(q.cycleId) + '</div></td><td>' + esc(q.hoursOverdue) + 'h</td><td>' + statusBadge(q.alertAckStatus) + '</td><td>' + btn + '</td></tr>';
+          var actionCell = q.managerAck
+            ? '<div style="color:#166534;font-weight:700;">Ack\'d: ' + esc(q.ackTimestamp) + '</div><div style="font-size:11px;color:var(--muted);">' + esc(q.managerNotes) + '</div>'
+            : '<div class="inline-form"><input type="text" id="notes_' + esc(q.cycleId) + '" placeholder="Follow-up note..." value="' + esc(q.managerNotes || '') + '" />' +
+              '<button class="btn btn-emerald btn-sm" onclick="ackTaskWithNote(\'' + esc(q.cycleId) + '\')">Acknowledge</button></div>';
+          qHtml += '<tr>' +
+            '<td><strong>' + esc(q.taskName) + '</strong><div class="mono">' + esc(q.cycleId) + ' • ' + esc(q.assignedTo) + '</div></td>' +
+            '<td><strong>' + esc(q.hoursOverdue) + 'h</strong></td>' +
+            '<td>' + statusBadge(q.alertAckStatus) + '<div style="font-size:11px;color:var(--muted);margin-top:3px;">' + esc(q.slaStage) + '</div></td>' +
+            '<td>' + actionCell + '</td>' +
+          '</tr>';
         });
         qHtml += '</tbody></table>';
         document.getElementById('queueWrap').innerHTML = qHtml;
       }
 
       function renderMaster() {
-        var html = '<table><thead><tr><th>Task</th><th>Owner</th><th>Cycle</th><th>Cutoff</th><th>Next Due</th></tr></thead><tbody>';
+        var html = '<table><thead><tr><th>Task &amp; Category</th><th>Priority</th><th>Owner</th><th>Cadence</th><th>Working Days</th><th>Cutoff</th><th>Proof</th><th>Next Due</th><th>SLA (Alert / Esc)</th></tr></thead><tbody>';
         state.taskMaster.forEach(function (t, idx) {
-          html += '<tr><td><strong>' + esc(t.taskName) + '</strong><div class="mono">' + esc(t.taskId) + '</div></td><td>' + avatarBadge(t.assignedTo, idx) + esc(t.assignedTo) + '</td><td>' + esc(t.frequency) + '</td><td>' + esc(t.dueTime) + '</td><td><strong style="color:var(--indigo);">' + esc(t.nextDueDate) + '</strong></td></tr>';
+          html += '<tr>' +
+            '<td><strong>' + esc(t.taskName) + '</strong><div class="mono">' + esc(t.taskId) + ' • ' + esc(t.category) + '</div></td>' +
+            '<td>' + priorityBadge(t.priority) + '</td>' +
+            '<td>' + avatarBadge(t.assignedTo, idx) + esc(t.assignedTo) + '</td>' +
+            '<td>' + esc(t.frequency) + '</td>' +
+            '<td>' + (t.workingDaysOnly ? 'Mon–Fri' : 'Calendar') + '</td>' +
+            '<td>' + esc(t.dueTime) + '</td>' +
+            '<td>' + esc(t.proofType) + '</td>' +
+            '<td><strong style="color:var(--indigo);">' + esc(t.nextDueDate) + '</strong></td>' +
+            '<td class="mono">' + esc(t.alertDelayHrs) + 'h / ' + esc(t.escalationDelayHrs) + 'h</td>' +
+          '</tr>';
         });
         html += '</tbody></table>';
         document.getElementById('masterWrap').innerHTML = html;
@@ -513,7 +681,7 @@
 
       function renderLogs() {
         if (!state.escalationLog.length) {
-          document.getElementById('escalationWrap').innerHTML = '<div class="empty">No escalation events yet.</div>';
+          document.getElementById('escalationWrap').innerHTML = '<div class="empty">No alert or escalation events yet.</div>';
         } else {
           var eHtml = '<table><thead><tr><th>Time</th><th>Event</th><th>Task</th><th>Details</th></tr></thead><tbody>';
           state.escalationLog.forEach(function (e) {
@@ -525,9 +693,9 @@
         if (!state.completionLog.length) {
           document.getElementById('completionWrap').innerHTML = '<div class="empty">No completed cycles yet.</div>';
         } else {
-          var cHtml = '<table><thead><tr><th>Time</th><th>Task</th><th>Proof</th><th>SLA</th></tr></thead><tbody>';
+          var cHtml = '<table><thead><tr><th>Time</th><th>Task</th><th>Proof</th><th>Verification</th><th>SLA</th></tr></thead><tbody>';
           state.completionLog.forEach(function (c) {
-            cHtml += '<tr><td class="mono">' + esc(c.completedAt) + '</td><td>' + esc(c.taskName) + '</td><td class="mono">' + esc(c.ticketIdProof) + '</td><td>' + statusBadge(c.slaStatus) + '</td></tr>';
+            cHtml += '<tr><td class="mono">' + esc(c.completedAt) + '</td><td>' + esc(c.taskName) + '</td><td class="mono">' + esc(c.ticketIdProof) + '</td><td>' + esc(c.verificationStatus) + '</td><td>' + statusBadge(c.slaStatus) + '</td></tr>';
           });
           cHtml += '</tbody></table>';
           document.getElementById('completionWrap').innerHTML = cHtml;
@@ -552,7 +720,7 @@
       function completeDaily(cycleId) {
         var val = document.getElementById('proof_' + cycleId).value || 'WhatsApp update confirmed (Dashboard)';
         google.script.run.withSuccessHandler(function (res) {
-          if (res && res.ok) reloadData('Confirmed "' + res.taskName + '" • Next due: ' + res.nextDueDate);
+          if (res && res.ok) reloadData('Confirmed "' + res.taskName + '" • ' + res.verificationStatus);
           else showToast((res && res.error) || 'Unable to complete task.');
         }).completeTaskFromDashboard(cycleId, val, null);
       }
@@ -560,7 +728,15 @@
         google.script.run.withSuccessHandler(function (res) {
           if (res && res.ok) reloadData('Acknowledged ' + res.taskName);
           else showToast((res && res.error) || 'Ack failed.');
-        }).acknowledgeFromDashboard(cycleId, 'Acknowledged via Dashboard');
+        }).acknowledgeFromDashboard(cycleId, 'Acknowledged via Operations Dashboard');
+      }
+      function ackTaskWithNote(cycleId) {
+        var noteEl = document.getElementById('notes_' + cycleId);
+        var notes = noteEl ? noteEl.value : '';
+        google.script.run.withSuccessHandler(function (res) {
+          if (res && res.ok) reloadData('Acknowledged ' + res.taskName);
+          else showToast((res && res.error) || 'Ack failed.');
+        }).acknowledgeFromDashboard(cycleId, notes || 'Acknowledged via Operations Dashboard');
       }
       function runSyncAndSla() {
         google.script.run.withSuccessHandler(function (res) {

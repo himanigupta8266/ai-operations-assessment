@@ -121,7 +121,7 @@
   <body>
     <div class="card">
       <div class="header">
-        <div class="eyebrow">AI Operations • Daily Operations</div>
+        <div class="eyebrow">AI Operations • Daily Workflow</div>
         <div class="title">1-Click WhatsApp Update Check-In</div>
       </div>
       <div class="body">
@@ -129,8 +129,8 @@
           <label for="cycleSelect">Pending Daily Task</label>
           <select id="cycleSelect"></select>
 
-          <label for="noteInput">WhatsApp Update Summary (Optional)</label>
-          <textarea id="noteInput" rows="3" placeholder="e.g., Shared morning dispatch & blocker update in Ops WhatsApp group"></textarea>
+          <label for="noteInput">WhatsApp Update Summary or Message Link</label>
+          <textarea id="noteInput" rows="3" placeholder="e.g., Shared morning update in Ops WA group (paste https://wa.me/... link for independent verification)"></textarea>
 
           <button id="submitBtn" class="btn" onclick="submitCheckIn()">Confirm WhatsApp Update &amp; Complete</button>
           <div id="statusBox" class="status-box"></div>
@@ -141,9 +141,14 @@
       </div>
       <div class="footer">
         <span>Zero duplicate entry</span>
-        <? if (sheetUrl) { ?>
-          <a href="<?= sheetUrl ?>" target="_blank">Open Sheet</a>
-        <? } ?>
+        <div style="display:flex;gap:14px;">
+          <? if (webAppUrl) { ?>
+            <a href="<?= webAppUrl ?>?action=dashboard" target="_top">Dashboard</a>
+          <? } ?>
+          <? if (sheetUrl) { ?>
+            <a href="<?= sheetUrl ?>" target="_blank">Open Sheet</a>
+          <? } ?>
+        </div>
       </div>
     </div>
 
@@ -186,7 +191,7 @@
             box.style.display = 'block';
             if (res && res.ok) {
               box.className = 'status-box status-ok';
-              box.textContent = 'Completed "' + res.taskName + '" at ' + res.completedAt + '. Next due: ' + res.nextDueDate;
+              box.textContent = 'Completed "' + res.taskName + '" • ' + res.verificationStatus + ' • Next due: ' + res.nextDueDate;
             } else {
               box.className = 'status-box status-err';
               box.textContent = (res && res.error) || 'Unable to complete task.';

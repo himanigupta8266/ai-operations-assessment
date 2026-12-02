@@ -1,11 +1,9 @@
 {
   "name": "ai-operations-recurring-task-tracker",
   "version": "1.0.0",
-  "description": "Google Sheets + Google Apps Script recurring task tracking, pending reports, SLA escalation system, and interactive dashboard for AI Operations.",
+  "description": "Google Sheets and Google Apps Script recurring task tracking, pending reports, and SLA escalation automation for AI Operations.",
   "private": true,
   "scripts": {
-    "start": "node dashboard/server.js",
-    "dashboard": "node dashboard/server.js",
     "test": "node tests/run-local-tests.js"
   }
 }
