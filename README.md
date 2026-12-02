@@ -4,21 +4,20 @@ A Google Sheets and Google Apps Script operational system for **AI Operations** 
 
 ---
 
-## 1. System Architecture & Live Interface
+## 1. Live System Links & Architecture
 
-The system combines a **Google Sheets primary interface** with a **Google Apps Script Web App**:
+The system combines a **Google Sheets primary operating interface** with a **bound Google Apps Script automation engine & Web App**:
 
 - **Live Google Spreadsheet (AI Operations):** https://docs.google.com/spreadsheets/d/1C8QN3DF_iWp6PXLkh34hG9OX5WsZskxxbLP7dZDJfGc/edit
-- **Bound Apps Script:** https://script.google.com/d/1QrmGgg1MKYADk7HhAT3pfVYMRLHKbN6CiTlYGnKM9N69Af0NQ9Q5vJ8e/edit
-- **Deployed Web App:**
-  - **Command Center Dashboard:** https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec?action=dashboard
-  - **1-Click Daily Check-In:** https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec?action=checkin
-  - **1-Click Manager Ack (Email Link):** `https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec?action=ack&cycleId=<CYCLE_ID>&token=<HMAC_TOKEN>`
-- **Google Sheets (`Pending Tasks` & `Manager Dashboard`):** Employees view and close assigned items in one place; managers monitor team-wide SLA health, cadence compliance, and overdue queues.
-- **Web App Endpoints (via `WebAppHandler.gs`):**
-  - **Command Center Dashboard:** `<WEB_APP_URL>?action=dashboard` — Multi-view operational dashboard (`Command Overview`, `Employee Pending View`, `Manager & SLA Center`, `Task Master`, `Audit & Escalation Logs`).
-  - **1-Click Daily Check-In:** `<WEB_APP_URL>?action=checkin` — Mobile-friendly WhatsApp update confirmation form for Daily tasks.
-  - **1-Click Manager Acknowledgement:** `<WEB_APP_URL>?action=ack&cycleId=<CYCLE_ID>&token=<HMAC_TOKEN>` — Signed link embedded inside Manager Alert emails.
+- **Bound Apps Script Project:** https://script.google.com/d/1QrmGgg1MKYADk7HhAT3pfVYMRLHKbN6CiTlYGnKM9N69Af0NQ9Q5vJ8e/edit
+- **GitHub Repository:** https://github.com/himanigupta8266/ai-operations-assessment
+- **Deployed Web App Endpoints (`WebAppHandler.gs`):**
+  - **Command Center Dashboard (`?action=dashboard`):** https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec?action=dashboard
+    Multi-view operational console (`Command Overview`, `Employee Pending View`, `Manager & SLA Center`, `Task Master`, `Audit & Escalation Logs`).
+  - **1-Click Daily Check-In (`?action=checkin`):** https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec?action=checkin
+    Mobile-friendly WhatsApp update confirmation form for Daily tasks.
+  - **1-Click Manager Ack (`?action=ack`):** `https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec?action=ack&cycleId=<CYCLE_ID>&token=<HMAC_TOKEN>`
+    HMAC-SHA256 signed acknowledgement link embedded inside Manager Alert emails.
 
 ---
 
@@ -27,7 +26,8 @@ The system combines a **Google Sheets primary interface** with a **Google Apps S
 ```text
 .
 ├── .clasp.json                  # Bound Google Apps Script & Spreadsheet project IDs
-├── package.json                 # Local test script (`npm test`)
+├── .gitignore                   # Git ignore rules
+├── package.json                 # Local verification script (`npm test`)
 ├── README.md                    # System architecture, SLA design, sheet layout & test guide
 ├── src/
 │   ├── appsscript.json          # Apps Script V8 manifest (Asia/Kolkata timezone, Web App config)
@@ -138,21 +138,20 @@ Run inside Google Sheets via **`AI Operations Tracker` → `Run All 12 Verificat
 
 ---
 
-## 8. Setup, Local Testing & Google Sheets Deployment
+## 8. Setup, Local Testing & Google Sheets Operations
 
-1. **Run Offline Verification (`npm test`):**
+### A. Operating the Live Google Sheet
+1. Open the [Live Google Spreadsheet](https://docs.google.com/spreadsheets/d/1C8QN3DF_iWp6PXLkh34hG9OX5WsZskxxbLP7dZDJfGc/edit) and refresh to load the **`AI Operations Tracker`** menu.
+2. Run **`AI Operations Tracker` → `Install Automatic Triggers`** (approving the one-time Google Apps Script permissions prompt) to schedule `runScheduledAutomation` every 30 minutes.
+3. Update `MANAGER_EMAIL` and `LEADERSHIP_EMAIL` in **`Settings`** with real inbox addresses to receive live alerts.
+4. Run **`AI Operations Tracker` → `Run All 12 Verification Tests`** at any time to verify all scenarios on the live sheet.
+
+### B. Local Offline Verification & Pushing Updates via `clasp`
+1. **Run offline verification (`12/12` tests + WebApp/Filter/Date checks):**
    ```bash
    npm test
    ```
-2. **Connect & Push to Your Google Sheet (`clasp`):**
-   - Install clasp globally (`npm install -g @google/clasp`) and authenticate (`clasp login`).
-   - Update `.clasp.json` with your target Google Apps Script `scriptId` and Spreadsheet `parentId` (or create a bound script via `Extensions -> Apps Script` in a new Google Sheet).
-   - Push the `src/` files:
-     ```bash
-     clasp push -f
-     ```
-3. **Initialize & Deploy Inside Google Sheets:**
-   - Reload the spreadsheet and run **`AI Operations Tracker` → `Initialize / Reset Workbook`**.
-   - Update `MANAGER_EMAIL` and `LEADERSHIP_EMAIL` in the **`Settings`** tab.
-   - Deploy as a Web App (`Deploy -> New deployment -> Web app`, Execute as `Me`), paste the `/exec` URL into `WEB_APP_URL` in **`Settings`**, and click **`AI Operations Tracker` → `Install Automatic Triggers`** (runs every 30 minutes).
-   - Run **`AI Operations Tracker` → `Run All 12 Verification Tests`** to populate the live **`Test Report`** tab.
+2. **Push local `src/` changes to the bound Apps Script project:**
+   ```bash
+   clasp push -f
+   ```
