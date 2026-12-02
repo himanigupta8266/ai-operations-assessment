@@ -9,6 +9,11 @@ A Google Sheets and Google Apps Script operational system for **AI Operations** 
 The system combines a **Google Sheets primary interface** with a **Google Apps Script Web App**:
 
 - **Live Google Spreadsheet (AI Operations):** https://docs.google.com/spreadsheets/d/1C8QN3DF_iWp6PXLkh34hG9OX5WsZskxxbLP7dZDJfGc/edit
+- **Bound Apps Script:** https://script.google.com/d/1QrmGgg1MKYADk7HhAT3pfVYMRLHKbN6CiTlYGnKM9N69Af0NQ9Q5vJ8e/edit
+- **Deployed Web App:**
+  - **Command Center Dashboard:** https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec?action=dashboard
+  - **1-Click Daily Check-In:** https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec?action=checkin
+  - **1-Click Manager Ack (Email Link):** `https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec?action=ack&cycleId=<CYCLE_ID>&token=<HMAC_TOKEN>`
 - **Google Sheets (`Pending Tasks` & `Manager Dashboard`):** Employees view and close assigned items in one place; managers monitor team-wide SLA health, cadence compliance, and overdue queues.
 - **Web App Endpoints (via `WebAppHandler.gs`):**
   - **Command Center Dashboard:** `<WEB_APP_URL>?action=dashboard` — Multi-view operational dashboard (`Command Overview`, `Employee Pending View`, `Manager & SLA Center`, `Task Master`, `Audit & Escalation Logs`).

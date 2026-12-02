@@ -181,7 +181,7 @@ const Config = (function () {
     ['DEFAULT_ESCALATION_DELAY_HOURS', '24', 'Fallback hours after Manager Alert before escalating to Leadership'],
     ['EMAIL_NOTIFICATIONS_ENABLED', 'TRUE', 'Set FALSE for dry-run mode (logs events without sending emails)'],
     ['ARCHIVE_COMPLETED_AFTER_DAYS', '1', 'Days to keep Completed rows visible in Pending Tasks before rollover'],
-    ['WEB_APP_URL', '', 'Deployed Apps Script Web App /exec URL for 1-click Email Ack, Dashboard & Check-in'],
+    ['WEB_APP_URL', 'https://script.google.com/macros/s/AKfycbwUMppAATR9Jwk6jQ2eQGryRv3iZ9qcNtxxhByEdc339EQL64s290vbWIiXCgeY3kuIFg/exec', 'Deployed Apps Script Web App /exec URL for 1-click Email Ack, Dashboard & Check-in'],
     ['TIMEZONE', 'Asia/Kolkata', 'Operational timezone for due dates and SLA timers']
   ];
 
