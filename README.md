@@ -143,7 +143,7 @@ Run inside Google Sheets via **`AI Operations Tracker` → `Run All 12 Verificat
 ### A. Operating the Live Google Sheet
 1. Open the [Live Google Spreadsheet](https://docs.google.com/spreadsheets/d/1C8QN3DF_iWp6PXLkh34hG9OX5WsZskxxbLP7dZDJfGc/edit) and refresh to load the **`AI Operations Tracker`** menu.
 2. Run **`AI Operations Tracker` → `Install Automatic Triggers`** (approving the one-time Google Apps Script permissions prompt) to schedule `runScheduledAutomation` every 30 minutes.
-3. Update `MANAGER_EMAIL` and `LEADERSHIP_EMAIL` in **`Settings`** with real inbox addresses to receive live alerts.
+3. Manager and leadership alerts default to `himi8266+manager@gmail.com` and `himi8266+leadership@gmail.com` in **`Settings`** (both deliver into `himi8266@gmail.com` with `EMAIL_NOTIFICATIONS_ENABLED = TRUE`). You can trigger an immediate test email via **`AI Operations Tracker` → `Send Test Manager Alert Email`**.
 4. Run **`AI Operations Tracker` → `Run All 12 Verification Tests`** at any time to verify all scenarios on the live sheet.
 
 ### B. Local Offline Verification & Pushing Updates via `clasp`

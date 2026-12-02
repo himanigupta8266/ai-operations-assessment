@@ -92,6 +92,7 @@ const EscalationService = (function () {
       let managerEmailResult = null;
       if (managerAlerts.length > 0) {
         managerEmailResult = NotificationService.sendManagerAlertEmail(managerAlerts, settings, tz);
+        const mgrLogs = [];
         managerAlerts.forEach(function (item) {
           SheetRepository.updateRowFields(
             Config.SHEETS.PENDING_TASKS,
@@ -103,7 +104,7 @@ const EscalationService = (function () {
               'Manager Alert Sent At': nowStr
             }
           );
-          SheetRepository.appendRecord(Config.SHEETS.ESCALATION_LOG, Config.LAYOUT.LOG_HEADER_ROW, {
+          mgrLogs.push({
             'Event ID': 'EVT-MGR-' + item.cycleId,
             'Timestamp': nowStr,
             'Cycle ID': item.cycleId,
@@ -112,15 +113,17 @@ const EscalationService = (function () {
             'Assigned To': item.assignedTo,
             'Event Type': Config.EVENT_TYPE.MANAGER_ALERT,
             'Recipients': settings.MANAGER_EMAIL || '',
-            'Details / SLA Reason': 'Past cutoff (' + item.dueDate + ' ' + item.dueTime + '); same-day alert triggered.',
+            'Details / SLA Reason': 'Past cutoff (' + item.dueDate + ' ' + item.dueTime + '); same-day alert triggered.' + (managerEmailResult.error ? ' [Email Error: ' + managerEmailResult.error + ']' : ''),
             'Email Dispatched': managerEmailResult.sent
           });
         });
+        SheetRepository.appendRecords(Config.SHEETS.ESCALATION_LOG, Config.LAYOUT.LOG_HEADER_ROW, mgrLogs);
       }
 
       let leadershipEmailResult = null;
       if (leadershipEscalations.length > 0) {
         leadershipEmailResult = NotificationService.sendLeadershipEscalationEmail(leadershipEscalations, settings);
+        const escLogs = [];
         leadershipEscalations.forEach(function (item) {
           SheetRepository.updateRowFields(
             Config.SHEETS.PENDING_TASKS,
@@ -132,7 +135,7 @@ const EscalationService = (function () {
               'Escalated At': nowStr
             }
           );
-          SheetRepository.appendRecord(Config.SHEETS.ESCALATION_LOG, Config.LAYOUT.LOG_HEADER_ROW, {
+          escLogs.push({
             'Event ID': 'EVT-ESC-' + item.cycleId,
             'Timestamp': nowStr,
             'Cycle ID': item.cycleId,
@@ -141,10 +144,11 @@ const EscalationService = (function () {
             'Assigned To': item.assignedTo,
             'Event Type': Config.EVENT_TYPE.LEADERSHIP_ESCALATION,
             'Recipients': settings.LEADERSHIP_EMAIL || '',
-            'Details / SLA Reason': item.reason,
+            'Details / SLA Reason': item.reason + (leadershipEmailResult.error ? ' [Email Error: ' + leadershipEmailResult.error + ']' : ''),
             'Email Dispatched': leadershipEmailResult.sent
           });
         });
+        SheetRepository.appendRecords(Config.SHEETS.ESCALATION_LOG, Config.LAYOUT.LOG_HEADER_ROW, escLogs);
       }
 
       refreshManagerQueueInternal(now);

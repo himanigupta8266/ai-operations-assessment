@@ -94,6 +94,31 @@ const SheetRepository = (function () {
   }
 
   /**
+   * Appends multiple record objects in a single batch write.
+   * Returns { startRow, count }.
+   */
+  function appendRecords(sheetName, headerRow, records) {
+    if (!records || records.length === 0) {
+      return { startRow: 0, count: 0 };
+    }
+    const sheet = getSheet(sheetName);
+    const lastCol = sheet.getLastColumn();
+    const headers = sheet.getRange(headerRow, 1, 1, lastCol).getValues()[0].map(function (h) {
+      return String(h).trim();
+    });
+
+    const matrix = records.map(function (record) {
+      return headers.map(function (h) {
+        return Object.prototype.hasOwnProperty.call(record, h) ? record[h] : '';
+      });
+    });
+
+    const startRow = Math.max(sheet.getLastRow(), headerRow) + 1;
+    sheet.getRange(startRow, 1, matrix.length, headers.length).setValues(matrix);
+    return { startRow: startRow, count: matrix.length };
+  }
+
+  /**
    * Replaces all data rows below headerRow with the provided records.
    */
   function replaceTableRows(sheetName, headerRow, headers, records) {
@@ -166,6 +191,7 @@ const SheetRepository = (function () {
     readTable,
     updateRowFields,
     appendRecord,
+    appendRecords,
     replaceTableRows,
     deleteRows,
     getSettings,

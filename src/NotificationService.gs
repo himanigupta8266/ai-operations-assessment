@@ -6,7 +6,7 @@ const NotificationService = (function () {
   function sendManagerAlertEmail(items, settings, tz) {
     const recipient = String(settings.MANAGER_EMAIL || '').trim();
     const sheetUrl = getSpreadsheetUrl();
-    const webAppUrl = String(settings.WEB_APP_URL || '').trim();
+    const webAppUrl = resolveWebAppUrl(settings);
     const subject = '[AI Operations] Action Required: ' + items.length + ' Pending Recurring Task(s)';
 
     const rowsHtml = items.map(function (item) {
@@ -120,14 +120,70 @@ const NotificationService = (function () {
       payload.cc = cc;
     }
 
-    MailApp.sendEmail(payload);
-    return {
-      sent: true,
-      dryRun: false,
-      to: to,
-      cc: cc,
-      subject: subject
-    };
+    try {
+      MailApp.sendEmail(payload);
+      return {
+        sent: true,
+        dryRun: false,
+        to: to,
+        cc: cc,
+        subject: subject
+      };
+    } catch (err) {
+      return {
+        sent: false,
+        dryRun: false,
+        error: err && err.message ? err.message : String(err),
+        to: to,
+        cc: cc,
+        subject: subject
+      };
+    }
+  }
+
+  function resolveWebAppUrl(settings) {
+    const configured = String((settings && settings.WEB_APP_URL) || '').trim();
+    if (configured) return configured;
+    try {
+      if (typeof ScriptApp !== 'undefined' && typeof ScriptApp.getService === 'function') {
+        return String(ScriptApp.getService().getUrl() || '').trim();
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  function sendTestAlertEmail() {
+    const settings = SheetRepository.getSettings();
+    const tz = DateUtils.getTimeZone(settings);
+    const pending = SheetRepository.readTable(Config.SHEETS.PENDING_TASKS, Config.LAYOUT.PENDING_HEADER_ROW).rows;
+    const openItems = pending
+      .filter(function (r) { return String(r['Status']).trim() !== Config.STATUS.COMPLETED; })
+      .slice(0, 2)
+      .map(function (r) {
+        return {
+          cycleId: String(r['Cycle ID']),
+          taskId: String(r['Task ID']),
+          taskName: String(r['Task Name']),
+          assignedTo: String(r['Assigned To']),
+          dueDate: r['Due Date'] instanceof Date ? DateUtils.formatDate(r['Due Date'], tz) : String(r['Due Date']),
+          dueTime: DateUtils.formatTime(r['Due Time'], tz),
+          status: String(r['Status'] || Config.STATUS.OVERDUE)
+        };
+      });
+
+    if (openItems.length === 0) {
+      openItems.push({
+        cycleId: 'OPS-101_' + DateUtils.formatDate(new Date(), tz),
+        taskId: 'OPS-101',
+        taskName: 'Morning Shift Handoff Update (Test Alert)',
+        assignedTo: 'Aarav Mehta',
+        dueDate: DateUtils.formatDate(new Date(), tz),
+        dueTime: '10:30',
+        status: Config.STATUS.OVERDUE
+      });
+    }
+
+    return sendManagerAlertEmail(openItems, settings, tz);
   }
 
   function buildAckUrl(webAppUrl, cycleId) {
@@ -182,6 +238,7 @@ const NotificationService = (function () {
 
   return {
     sendManagerAlertEmail,
-    sendLeadershipEscalationEmail
+    sendLeadershipEscalationEmail,
+    sendTestAlertEmail
   };
 })();

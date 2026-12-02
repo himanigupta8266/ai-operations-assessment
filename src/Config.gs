@@ -172,9 +172,9 @@ const Config = (function () {
 
   const DEFAULT_SETTINGS = [
     ['MANAGER_NAME', 'Priya Kapoor (Ops Manager)', 'Name shown in alert emails and acknowledgement logs'],
-    ['MANAGER_EMAIL', 'ops.manager@aioperations.io', 'Primary recipient for same-day pending task alerts'],
+    ['MANAGER_EMAIL', 'himi8266+manager@gmail.com', 'Primary recipient for same-day pending task alerts'],
     ['LEADERSHIP_NAME', 'Vikram Rao (VP Operations)', 'Name shown in leadership escalation emails'],
-    ['LEADERSHIP_EMAIL', 'leadership@aioperations.io', 'Recipient for unresolved or unacknowledged escalations'],
+    ['LEADERSHIP_EMAIL', 'himi8266+leadership@gmail.com', 'Recipient for unresolved or unacknowledged escalations'],
     ['WORKING_DAYS', 'Mon,Tue,Wed,Thu,Fri', 'Working days for Daily and working-day tasks (3-letter weekday names, comma-separated)'],
     ['DEFAULT_ALERT_DELAY_HOURS', '1', 'Fallback hours after Due Time before sending Manager Alert'],
     ['MANAGER_ACK_SLA_HOURS', '4', 'Hours manager has to acknowledge alert before escalation if still unresolved'],

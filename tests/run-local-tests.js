@@ -92,6 +92,18 @@ function main() {
   }
   console.log('[PASS] Pending Tasks 1-click Employee Filter dropdown verified.');
 
+  const testEmailRes = vm.runInContext(`
+    (function() {
+      SheetRepository.setSetting('EMAIL_NOTIFICATIONS_ENABLED', 'TRUE');
+      return NotificationService.sendTestAlertEmail();
+    })()
+  `, context);
+  if (!testEmailRes.sent || testEmailRes.to !== 'himi8266+manager@gmail.com' || testEmailRes.itemCount < 1) {
+    console.error('[FAIL] NotificationService.sendTestAlertEmail check failed.');
+    process.exit(1);
+  }
+  console.log(`[PASS] NotificationService.sendTestAlertEmail verified (to: ${testEmailRes.to}, items: ${testEmailRes.itemCount}).`);
+
   if (summary.failed > 0) {
     process.exit(1);
   }

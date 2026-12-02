@@ -39,7 +39,8 @@ const TestSuite = (function () {
       }
     }
 
-    // Test 1: Recurring cycle logic (7-day, 15-day & 30-day cycles close & auto-spawn)
+    try {
+      // Test 1: Recurring cycle logic (7-day, 15-day & 30-day cycles close & auto-spawn)
     executeCase('Test 1', 'Recurring Cycle Logic (7d / 15d / 30d)', function (assert) {
       CycleService.syncCycles(baseDate);
       const c7 = 'OPS-102_2026-12-01';
@@ -294,9 +295,10 @@ const TestSuite = (function () {
       assert(badAckPage.getTitle().indexOf('Manager Acknowledgement') !== -1, 'Expected AckPage output for invalid token.');
       return 'Verified Dashboard ack + persistent Manager Notes, Dashboard ticket completion, and invalid HMAC token rejection.';
     });
-
-    // Restore clean demo state and write Test Report tab
-    SetupService.initializeWorkbook(true);
+    } finally {
+      // Always restore clean live state (including EMAIL_NOTIFICATIONS_ENABLED = TRUE)
+      SetupService.initializeWorkbook(true);
+    }
     writeTestReportSheet(results);
 
     const passed = results.filter(function (r) { return r.status === 'PASS'; }).length;

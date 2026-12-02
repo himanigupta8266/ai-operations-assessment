@@ -78,9 +78,9 @@ const CycleService = (function () {
         }
       });
 
-      // 3. Spawn new due cycles from Task Master
-      let spawnedCount = 0;
+      // 3. Spawn new due cycles from Task Master (batched for fast Sheets I/O)
       const pendingSheet = SheetRepository.getSheet(Config.SHEETS.PENDING_TASKS);
+      const rowsToAppend = [];
 
       masterTable.rows.forEach(function (task) {
         if (!isTruthy(task['Active'])) return;
@@ -140,16 +140,19 @@ const CycleService = (function () {
           'Escalated At': ''
         };
 
-        const insertedRow = SheetRepository.appendRecord(
-          Config.SHEETS.PENDING_TASKS,
-          Config.LAYOUT.PENDING_HEADER_ROW,
-          newRow
-        );
-        applyCheckboxesToPendingRow(pendingSheet, insertedRow);
+        rowsToAppend.push(newRow);
         existingPendingByCycleId[cycleId] = newRow;
         openCyclesByTaskId[taskId] = true;
-        spawnedCount++;
       });
+
+      if (rowsToAppend.length > 0) {
+        const batchRes = SheetRepository.appendRecords(
+          Config.SHEETS.PENDING_TASKS,
+          Config.LAYOUT.PENDING_HEADER_ROW,
+          rowsToAppend
+        );
+        applyCheckboxesToPendingRange(pendingSheet, batchRes.startRow, batchRes.count);
+      }
 
       EscalationService.refreshManagerQueueInternal(now);
 
@@ -157,7 +160,7 @@ const CycleService = (function () {
         syncedAt: DateUtils.formatDateTime(now, tz),
         today: todayStr,
         archivedCount: rowsToDelete.length,
-        spawnedCount: spawnedCount
+        spawnedCount: rowsToAppend.length
       };
     });
   }
@@ -222,12 +225,17 @@ const CycleService = (function () {
     return Config.STATUS.DUE_TODAY;
   }
 
-  function applyCheckboxesToPendingRow(sheet, rowNumber) {
+  function applyCheckboxesToPendingRange(sheet, startRow, numRows) {
+    if (!numRows || numRows <= 0) return;
     const headers = Config.HEADERS.PENDING_TASKS;
     const markDoneCol = headers.indexOf('Mark Done') + 1;
     const mgrAckCol = headers.indexOf('Manager Ack') + 1;
-    if (markDoneCol > 0) sheet.getRange(rowNumber, markDoneCol).insertCheckboxes();
-    if (mgrAckCol > 0) sheet.getRange(rowNumber, mgrAckCol).insertCheckboxes();
+    if (markDoneCol > 0) sheet.getRange(startRow, markDoneCol, numRows, 1).insertCheckboxes();
+    if (mgrAckCol > 0) sheet.getRange(startRow, mgrAckCol, numRows, 1).insertCheckboxes();
+  }
+
+  function applyCheckboxesToPendingRow(sheet, rowNumber) {
+    applyCheckboxesToPendingRange(sheet, rowNumber, 1);
   }
 
   function isTruthy(val) {

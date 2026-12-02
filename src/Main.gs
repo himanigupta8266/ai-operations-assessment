@@ -8,6 +8,7 @@ function onOpen() {
     .createMenu('AI Operations Tracker')
     .addItem('Sync Pending Cycles Now', 'menuSyncCycles')
     .addItem('Run SLA & Escalation Check', 'menuRunSLACheck')
+    .addItem('Send Test Manager Alert Email', 'menuSendTestAlertEmail')
     .addSeparator()
     .addItem('Run All 12 Verification Tests', 'menuRunAllTests')
     .addItem('Install Automatic Triggers', 'menuInstallTriggers')
@@ -148,11 +149,23 @@ function menuSyncCycles() {
 
 function menuRunSLACheck() {
   const res = EscalationService.evaluateSLAs();
-  SpreadsheetApp.getActiveSpreadsheet().toast(
-    'Manager Alerts: ' + res.managerAlertsTriggered + ' | Escalations: ' + res.leadershipEscalationsTriggered,
-    'SLA Check Complete',
-    6
-  );
+  let note = 'Manager Alerts: ' + res.managerAlertsTriggered + ' | Escalations: ' + res.leadershipEscalationsTriggered;
+  if (res.managerEmailResult && res.managerEmailResult.error) {
+    note += ' (Email error: ' + res.managerEmailResult.error + ')';
+  }
+  SpreadsheetApp.getActiveSpreadsheet().toast(note, 'SLA Check Complete', 6);
+}
+
+function menuSendTestAlertEmail() {
+  const res = NotificationService.sendTestAlertEmail();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (res.sent) {
+    ss.toast('Test alert sent to ' + res.to + ' (' + res.itemCount + ' task(s)). Check inbox for 1-Click Ack link.', 'Test Email Sent', 7);
+  } else if (res.dryRun) {
+    ss.toast('Dry-run mode: set EMAIL_NOTIFICATIONS_ENABLED = TRUE and a valid MANAGER_EMAIL in Settings.', 'Email Dry-Run', 7);
+  } else {
+    ss.toast('Email failed: ' + (res.error || 'Unknown error'), 'Email Error', 8);
+  }
 }
 
 function menuRunAllTests() {
